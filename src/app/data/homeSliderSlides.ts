@@ -11,6 +11,8 @@ export interface HomeSliderSlide {
   route?: CaseStudyRoute;
   /** Optional looping MP4 shown in place of the still while this frame is in view. */
   video?: string;
+  /** When true, the clip seeks to 0 each time the slide enters view. */
+  restartOnView?: boolean;
 }
 
 const SLIDE_ROUTES: Record<string, CaseStudyRoute> = {
@@ -84,7 +86,13 @@ const rawSlides: Array<Omit<HomeSliderSlide, 'route'>> = [
   { name: 'Quiksilver', img: `${BASE}/quiksilver-kelly.jpg`, background: 'dark' },
   { name: 'Action States', img: ACTIONS_IMG, background: 'dark', video: `${BASE}/actions-v6.mp4` },
   { name: 'A24', img: A24_IMG, background: 'light', video: `${BASE}/a24-v2.mp4` },
-  { name: 'Agentic Shopping & Ad Products', img: SHOPPING_IMG, background: 'light', video: `${BASE}/shopping-v1.mp4` },
+  {
+    name: 'Agentic Shopping & Ad Products',
+    img: SHOPPING_IMG,
+    background: 'light',
+    video: `${BASE}/shopping-v1.mp4`,
+    restartOnView: true,
+  },
   { name: 'Direct Manipulation', img: IMAGE_SELECTION_IMG, background: 'light', video: `${BASE}/image-selection.mp4` },
   { name: 'Mixed Initiative Interaction', img: MIXED_INITIATIVE_IMG, background: 'light', video: `${BASE}/mixed-initiative-interaction-v3.mp4` },
   // Light UI / paper / bright photography
