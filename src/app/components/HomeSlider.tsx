@@ -191,6 +191,8 @@ export function HomeSlider({ onViewCaseStudy }: HomeSliderProps) {
       video: HTMLVideoElement;
       texture: THREE.VideoTexture;
       ready: boolean;
+      restartOnView: boolean;
+      wasInView: boolean;
     }[] = [];
 
     for (let i = 0; i < totalSlides; i++) {
@@ -267,7 +269,14 @@ export function HomeSlider({ onViewCaseStudy }: HomeSliderProps) {
         videoTexture.magFilter = THREE.LinearFilter;
         videoTexture.generateMipmaps = false;
 
-        const entry = { mesh, video, texture: videoTexture, ready: false };
+        const entry = {
+          mesh,
+          video,
+          texture: videoTexture,
+          ready: false,
+          restartOnView: Boolean(slide.restartOnView),
+          wasInView: false,
+        };
         videoEntries.push(entry);
 
         const promoteVideo = () => {
@@ -594,11 +603,15 @@ export function HomeSlider({ onViewCaseStudy }: HomeSliderProps) {
           rebuildStack();
         }
         if (inView) {
+          if (entry.restartOnView && !entry.wasInView) {
+            entry.video.currentTime = 0;
+          }
           if (entry.video.paused) void entry.video.play().catch(() => undefined);
           if (entry.ready) entry.texture.needsUpdate = true;
         } else if (!entry.video.paused) {
           entry.video.pause();
         }
+        entry.wasInView = inView;
       }
 
       renderer.render(scene, camera);
