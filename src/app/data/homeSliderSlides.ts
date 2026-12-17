@@ -29,6 +29,7 @@ const EXPEDIA_ACCELERATOR_IMG = `${BASE}/expedia-accelerator.png`;
 const PROGRESSIVE_CONTROLS_IMG = `${BASE}/progressive-controls.png`;
 const ACTIONS_IMG = `${BASE}/actions-v6.png`;
 const A24_IMG = `${BASE}/a24-v2.png`;
+const SHOPPING_IMG = `${BASE}/shopping-v1.png`;
 const IMAGE_SELECTION_IMG = `${BASE}/image-selection.png`;
 const MIXED_INITIATIVE_IMG = `${BASE}/mixed-initiative-interaction-v3.png`;
 const BOOKMARKS_IMG = `${BASE}/bookmarks.png`;
@@ -43,6 +44,7 @@ export const HOME_SLIDER_OPENING_IMGS = [
   `${BASE}/lexus-mobile-hero.png`,
   MIXED_INITIATIVE_IMG,
   PROGRESSIVE_CONTROLS_IMG,
+  SHOPPING_IMG,
   A24_IMG,
   EXPEDIA_ACCELERATOR_IMG,
   IMAGE_SELECTION_IMG,
@@ -50,6 +52,23 @@ export const HOME_SLIDER_OPENING_IMGS = [
   BOOKMARKS_IMG,
   LEXUS_DESKTOP_IMG,
   AD_PORTAL_IMG,
+] as const;
+
+/**
+ * Slides after the opening stack, in the order they held before Agentic
+ * Shopping & Ad Products was inserted. Kept stable so that insert does not reshuffle them.
+ */
+const REST_AFTER_OPENING_IMGS = [
+  `${BASE}/levis-rider.png`,
+  `${BASE}/lexus-racecar.jpg`,
+  `${BASE}/levis-denim-supply.png`,
+  `${BASE}/lexus-experience.png`,
+  `${BASE}/levis-motorcycle.png`,
+  `${BASE}/quiksilver-kelly.jpg`,
+  `${BASE}/levis.png`,
+  `${BASE}/mclaren-fwd.png`,
+  `${BASE}/levis-eagle-bolt.png`,
+  `${BASE}/quiksilver-tony.jpg`,
 ] as const;
 
 /** First slide centered when the homepage loads. */
@@ -65,6 +84,7 @@ const rawSlides: Array<Omit<HomeSliderSlide, 'route'>> = [
   { name: 'Quiksilver', img: `${BASE}/quiksilver-kelly.jpg`, background: 'dark' },
   { name: 'Action States', img: ACTIONS_IMG, background: 'dark', video: `${BASE}/actions-v6.mp4` },
   { name: 'A24', img: A24_IMG, background: 'light', video: `${BASE}/a24-v2.mp4` },
+  { name: 'Agentic Shopping & Ad Products', img: SHOPPING_IMG, background: 'light', video: `${BASE}/shopping-v1.mp4` },
   { name: 'Direct Manipulation', img: IMAGE_SELECTION_IMG, background: 'light', video: `${BASE}/image-selection.mp4` },
   { name: 'Mixed Initiative Interaction', img: MIXED_INITIATIVE_IMG, background: 'light', video: `${BASE}/mixed-initiative-interaction-v3.mp4` },
   // Light UI / paper / bright photography
@@ -341,6 +361,15 @@ function arrangeRestAfterOpening(
 ): HomeSliderSlide[] {
   if (rest.length === 0) return rest;
 
+  const byImg = new Map(rest.map((slide) => [slide.img, slide]));
+  if (
+    rest.length === REST_AFTER_OPENING_IMGS.length &&
+    REST_AFTER_OPENING_IMGS.every((img) => byImg.has(img))
+  ) {
+    const placed = REST_AFTER_OPENING_IMGS.map((img) => byImg.get(img)!);
+    if (!deckHasRelatedNeighbors([...opening, ...placed])) return placed;
+  }
+
   for (let attempt = 0; attempt < 500; attempt++) {
     const remaining = shuffle([...rest]);
     const placed: HomeSliderSlide[] = [];
@@ -369,7 +398,7 @@ function arrangeRestAfterOpening(
 
 /**
  * Keep the opening stack consecutive (Lexus phone → Mixed Initiative Interaction →
- * Progressive Controls → A24 → Accelerator → Direct Manipulation → Action States →
+ * Progressive Controls → Agentic Shopping & Ad Products → A24 → Accelerator → Direct Manipulation → Action States →
  * Bookmarks Preview → Lexus desktop →
  * Ad Portal) so the first viewport shows that run with Progressive Controls centered.
  */
