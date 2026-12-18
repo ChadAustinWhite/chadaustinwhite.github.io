@@ -62,7 +62,6 @@ export const HOME_SLIDER_OPENING_IMGS = [
  */
 const REST_AFTER_OPENING_IMGS = [
   `${BASE}/levis-rider.png`,
-  `${BASE}/lexus-racecar.jpg`,
   `${BASE}/levis-denim-supply.png`,
   `${BASE}/lexus-experience.png`,
   `${BASE}/levis-motorcycle.png`,
@@ -78,7 +77,6 @@ export const HOME_SLIDER_HERO_IMG = PROGRESSIVE_CONTROLS_IMG;
 
 const rawSlides: Array<Omit<HomeSliderSlide, 'route'>> = [
   // Dark photography / charcoal mats
-  { name: 'Lexus Driving Tour', img: `${BASE}/lexus-racecar.jpg`, background: 'dark', car: true },
   { name: 'McLaren FWD', img: `${BASE}/mclaren-fwd.png`, background: 'dark', car: true },
   { name: "Levi's", img: `${BASE}/levis.png`, background: 'dark' },
   { name: "Levi's", img: `${BASE}/levis-motorcycle.png`, background: 'dark' },
